@@ -25,8 +25,11 @@ public class FirstTest extends BaseTest {
               .sendKeys("mouse", Keys.ENTER);
         wait.until(ExpectedConditions.elementToBeClickable(
                 By.linkText("Aero Wireless Mouse"))).click();
-        String heading = wait.until(ExpectedConditions
-                .visibilityOfElementLocated(By.tagName("h1"))).getText();
+        // wait for the heading TEXT: right after the click, the old page's
+        // heading "Products" is still visible for a moment
+        wait.until(ExpectedConditions.textToBe(
+                By.tagName("h1"), "Aero Wireless Mouse"));
+        String heading = driver.findElement(By.tagName("h1")).getText();
         Assert.assertEquals(heading, "Aero Wireless Mouse");
     }
 }
