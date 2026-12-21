@@ -1,5 +1,6 @@
 package com.qamadeeasy.switchguide;
 
+import java.util.Map;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -19,6 +20,12 @@ public class BaseTest {
             options.addArguments("--headless=new");
         }
         options.addArguments("--window-size=1280,800");
+        // stop Chrome's password pop-ups ("Save password?", "Change your
+        // password") from taking the keyboard focus after a login
+        options.setExperimentalOption("prefs", Map.of(
+                "credentials_enable_service", false,
+                "profile.password_manager_enabled", false,
+                "profile.password_manager_leak_detection", false));
         // Selenium Manager finds the right chromedriver for you
         driver = new ChromeDriver(options);
     }

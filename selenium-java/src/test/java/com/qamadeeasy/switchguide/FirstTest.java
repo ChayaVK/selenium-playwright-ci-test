@@ -18,9 +18,11 @@ public class FirstTest extends BaseTest {
         driver.findElement(By.id("email")).sendKeys("customer@qamadeeasy.shop");
         driver.findElement(By.id("password")).sendKeys("Customer@123");
         driver.findElement(By.id("login-button")).click();
-        // after logging in, the shop moves to the products page: wait for it,
-        // then for its header to show the user (the header is drawn by script)
+        // after logging in, the shop moves to the products page. Wait until
+        // that page has fully loaded: its product list and its header
         wait.until(ExpectedConditions.urlContains("/products"));
+        wait.until(ExpectedConditions.textToBePresentInElementLocated(
+                By.cssSelector("[data-testid='result-count']"), "Showing"));
         wait.until(ExpectedConditions.textToBePresentInElementLocated(
                 By.cssSelector("[data-testid='user-menu']"), "Hi, Asha"));
 
