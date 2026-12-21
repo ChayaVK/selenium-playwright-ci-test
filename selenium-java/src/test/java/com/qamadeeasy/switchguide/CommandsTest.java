@@ -125,11 +125,16 @@ public class CommandsTest extends BaseTest {
     public void hoverAndScreenshot() throws Exception {
         // #region hover
         driver.get(BASE_URL + "/playground/hover.html");
+        // the page draws its header with script, which moves the content down:
+        // wait for it first, so the mouse lands on the button and stays there
+        waitFor().until(ExpectedConditions.presenceOfElementLocated(
+                By.cssSelector("header.site-header")));
         By categories = By.xpath("//button[contains(.,'Categories')]");
         WebElement menuButton = driver.findElement(categories);
         new Actions(driver).moveToElement(menuButton).perform();
-        WebElement menu =
-                driver.findElement(By.cssSelector("[data-testid='hover-menu']"));
+        By hoverMenu = By.cssSelector("[data-testid='hover-menu']");
+        WebElement menu = waitFor().until(
+                ExpectedConditions.visibilityOfElementLocated(hoverMenu));
         System.out.println("Menu visible after hover: " + menu.isDisplayed());
 
         File shot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
