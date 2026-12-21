@@ -13,6 +13,7 @@ public class ProductPage {
     private final By search = By.cssSelector("[data-testid='header-search']");
     private final By addButton = By.id("add");
     private final By toast = By.cssSelector("[data-testid='toast']");
+    private final By resultCount = By.cssSelector("[data-testid='result-count']");
 
     public ProductPage(WebDriver driver) {
         this.driver = driver;
@@ -21,6 +22,9 @@ public class ProductPage {
 
     public ProductPage openFromSearch(String productName) {
         driver.findElement(search).sendKeys(productName, Keys.ENTER);
+        // wait for the search results, not the page we were already on
+        wait.until(ExpectedConditions.textToBePresentInElementLocated(
+                resultCount, "for \"" + productName + "\""));
         wait.until(ExpectedConditions.elementToBeClickable(
                 By.linkText(productName))).click();
         return this;

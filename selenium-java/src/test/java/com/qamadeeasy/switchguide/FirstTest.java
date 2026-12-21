@@ -25,6 +25,9 @@ public class FirstTest extends BaseTest {
 
         driver.findElement(By.cssSelector("[data-testid='header-search']"))
               .sendKeys("mouse", Keys.ENTER);
+        // wait for the search results page, not the page we were already on
+        wait.until(ExpectedConditions.textToBePresentInElementLocated(
+                By.cssSelector("[data-testid='result-count']"), "for \"mouse\""));
         wait.until(ExpectedConditions.elementToBeClickable(
                 By.linkText("Aero Wireless Mouse"))).click();
         // wait for the heading TEXT: right after the click, the old page's
