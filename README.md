@@ -19,7 +19,7 @@ Keep these folders side by side.
 ## You need
 
 - Java 17 or newer and Maven
-- Node.js 22 or newer (LTS). The shop alone runs on Node.js 18+, but use 22 for everything
+- Node.js 22 or newer (LTS), for the shop and the Playwright tests
 - Google Chrome (for the Selenium tests)
 
 ## Run
