@@ -10,7 +10,7 @@ It has three parts:
 
 ## Start it
 
-You need Node.js 22 or newer, the same version as the Playwright project. There is nothing to install.
+You need Node.js 22 or newer, the same version the Playwright project needs. There is nothing to install.
 
 ```
 cd qamadeeasy-shop
