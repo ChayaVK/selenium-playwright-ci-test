@@ -20,6 +20,8 @@ public class FirstTest extends BaseTest {
         driver.findElement(By.id("login-button")).click();
         wait.until(ExpectedConditions.textToBePresentInElementLocated(
                 By.cssSelector("[data-testid='user-menu']"), "Hi, Asha"));
+        // after logging in, the shop moves to the products page: wait for it
+        wait.until(ExpectedConditions.urlContains("/products"));
 
         driver.findElement(By.cssSelector("[data-testid='header-search']"))
               .sendKeys("mouse", Keys.ENTER);

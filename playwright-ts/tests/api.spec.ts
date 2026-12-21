@@ -28,7 +28,8 @@ test('add to cart through the API, check it in the UI', async ({ page }) => {
 
   // page.request shares cookies with the page, so the UI is logged in too
   await page.goto('/cart');
-  const row = page.getByTestId('cart-row').filter({ hasText: 'Aero Wireless Mouse' });
+  const row = page.getByTestId('cart-row')
+    .filter({ hasText: 'Aero Wireless Mouse' });
   await expect(row).toBeVisible();
   console.log('Cart page shows the mouse added through the API');
 });

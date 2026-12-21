@@ -6,6 +6,8 @@ test('customer can log in and find a product', async ({ page }) => {
   await page.getByLabel('Password').fill('Customer@123');
   await page.getByRole('button', { name: 'Log in' }).click();
   await expect(page.getByTestId('user-menu')).toContainText('Hi, Asha');
+  // after logging in, the shop moves to the products page: wait for it
+  await expect(page).toHaveURL(/\/products/);
 
   const search = page.getByRole('searchbox', { name: 'Search products' });
   await search.fill('mouse');
