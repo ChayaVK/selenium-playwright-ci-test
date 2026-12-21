@@ -1,0 +1,16 @@
+{
+  "name": "playwright-switch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Selenium to Playwright Switch Guide: Playwright TypeScript examples",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "22.15.3",
+    "typescript": "7.0.2"
+  }
+}

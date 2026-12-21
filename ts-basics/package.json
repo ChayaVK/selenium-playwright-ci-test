@@ -1,0 +1,15 @@
+{
+  "name": "ts-for-selenium-testers",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "basics": "tsx src/basics.ts",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}
