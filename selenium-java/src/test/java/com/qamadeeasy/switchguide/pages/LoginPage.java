@@ -28,10 +28,11 @@ public class LoginPage {
         driver.findElement(email).sendKeys(user);
         driver.findElement(password).sendKeys(pass);
         driver.findElement(loginButton).click();
-        wait.until(ExpectedConditions
-                .textToBePresentInElementLocated(userMenu, "Hi"));
-        // the shop then leaves the login page: wait until it has
+        // the shop leaves the login page: wait until it has, then for the
+        // next page's header to show the user (the header is drawn by script)
         wait.until(ExpectedConditions.not(
                 ExpectedConditions.urlContains("/login")));
+        wait.until(ExpectedConditions
+                .textToBePresentInElementLocated(userMenu, "Hi"));
     }
 }

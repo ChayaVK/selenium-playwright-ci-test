@@ -21,8 +21,9 @@ export class LoginPage {
     await this.email.fill(user);
     await this.password.fill(pass);
     await this.loginButton.click();
-    await expect(this.userMenu).toContainText('Hi');
-    // the shop then leaves the login page: wait until it has
+    // the shop leaves the login page: wait until it has, then for the
+    // next page's header to show the user
     await expect(this.page).not.toHaveURL(/\/login/);
+    await expect(this.userMenu).toContainText('Hi');
   }
 }
