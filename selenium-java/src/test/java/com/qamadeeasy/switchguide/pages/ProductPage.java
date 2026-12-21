@@ -22,7 +22,9 @@ public class ProductPage {
 
     public ProductPage openFromSearch(String productName) {
         driver.findElement(search).sendKeys(productName, Keys.ENTER);
-        // wait for the search results, not the page we were already on
+        // wait for the search results page to open (the URL changes first),
+        // then for its results, not the page we were already on
+        wait.until(ExpectedConditions.urlContains("search="));
         wait.until(ExpectedConditions.textToBePresentInElementLocated(
                 resultCount, "for \"" + productName + "\""));
         wait.until(ExpectedConditions.elementToBeClickable(

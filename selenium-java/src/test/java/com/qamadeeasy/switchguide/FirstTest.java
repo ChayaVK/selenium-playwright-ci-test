@@ -28,7 +28,9 @@ public class FirstTest extends BaseTest {
 
         driver.findElement(By.cssSelector("[data-testid='header-search']"))
               .sendKeys("mouse", Keys.ENTER);
-        // wait for the search results page, not the page we were already on
+        // wait for the search results page to open (the URL changes first),
+        // then for its results, not the page we were already on
+        wait.until(ExpectedConditions.urlContains("search=mouse"));
         wait.until(ExpectedConditions.textToBePresentInElementLocated(
                 By.cssSelector("[data-testid='result-count']"), "for \"mouse\""));
         wait.until(ExpectedConditions.elementToBeClickable(
