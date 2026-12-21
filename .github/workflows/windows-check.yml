@@ -28,6 +28,11 @@ jobs:
           node -v
           npm -v
 
+      - name: PowerShell quoting check for --grep
+        run: |
+          node -e "console.log(JSON.stringify(process.argv.slice(1)))" -- --grep @smoke
+          node -e "console.log(JSON.stringify(process.argv.slice(1)))" -- --grep "@smoke"
+
       - name: 1. Start the shop (npm start)
         run: |
           Start-Process -FilePath "npm.cmd" -ArgumentList "start" -WorkingDirectory "qamadeeasy-shop" -WindowStyle Hidden
